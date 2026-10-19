@@ -1,0 +1,233 @@
+﻿测试点,层,优先级,描述,用例数,用例编号,通过,失败,阻塞,关联缺陷,证据数
+TP-EXC-CROSS-01,L3,来电会触发 onPause，音视频与表单类页面最易出问题,M,1,TC-EXC-036,0,0,1,,0
+TP-EXC-CROSS-02,L3,"顶部通知横幅遮挡会造成误点（如把""取消""当""确认""）",L,1,TC-EXC-037,0,0,1,,0
+TP-EXC-CROSS-03,L3,App 音频场景少，风险低但值得定性一次,L,1,TC-EXC-038,0,0,1,,0
+TP-EXC-CROSS-04,L3,全屏提醒覆盖后回 App 的状态恢复,L,1,TC-EXC-039,0,0,1,,0
+TP-EXC-CROSS-05,L3,电量事件广播可能触发意外行为；低电量模式影响性能,L,1,TC-EXC-040,0,0,1,,0
+TP-EXC-NET-01,L3,真实用户 40% 场景在弱网；无超时处理会无限转圈,H,4,TC-EXC-015 / TC-EXC-016 / TC-EXC-017 / TC-EXC-018,3,1,0,BUG-023,6
+TP-EXC-NET-02,L3,"断网时写操作的结果必须明确，不能""看起来成功了""",H,4,TC-EXC-019 / TC-EXC-020 / TC-EXC-021 / TC-EXC-022,3,1,0,APP-BUG-036,4
+TP-EXC-NET-03,L3,恢复瞬间的重试风暴与状态机恢复是隐藏雷区,H,2,TC-EXC-023 / TC-EXC-041,2,0,0,,2
+TP-EXC-NET-04,L3,冷启动首屏依赖聚合接口，启动期失败最易裸崩,H,1,TC-EXC-024,1,0,0,,1
+TP-EXC-NET-05,L3,OkHttp 无全局超时或客户端不处理会挂死页面,M,1,TC-EXC-025,0,0,1,,0
+TP-EXC-NET-06,L3,"图片是流量大头，失败率最高；占位体验决定""卡不卡""的体感",M,1,TC-EXC-026,0,0,1,,0
+TP-EXC-NET-07,L3,BUG-014 实锤：code 数字/字符串混用，客户端分支判断可能漏接,M,2,TC-EXC-027 / TC-EXC-028,1,1,0,,0
+TP-EXC-NET-08,L3,BUG-019 实锤：参数配置接口三种调用均不可用；文档可信度问题,M,1,TC-EXC-029,0,1,0,,0
+TP-EXC-PAY-01,L3,资金红线主点（BUG-002 实锤：alipayAppPay 调真实通道）,H,1,TC-EXC-030,1,0,0,,1
+TP-EXC-PAY-02,L3,取消是支付页唯一可真实触发的分支,H,1,TC-EXC-031,1,0,0,,1
+TP-EXC-PAY-03,L3,支付 SDK 的前台/后台切换处理未知,M,2,TC-EXC-032 / TC-EXC-033,1,0,1,,2
+TP-EXC-PAY-04,L3,回调是异步链路，丢回调=已扣款未发货级事故；mock 通道验证,M,1,TC-EXC-034,0,0,1,,0
+TP-EXC-PAY-05,L3,二次支付入口是取消后的主恢复路径,M,1,TC-EXC-035,1,0,0,,2
+TP-EXC-USER-01,L3,写操作防重缺失=一次点击多条数据，订单场景是资损级,H,4,TC-EXC-001 / TC-EXC-002 / TC-EXC-003 / TC-EXC-004,2,1,1,APP-BUG-035,4
+TP-EXC-USER-02,L3,异步请求与页面生命周期竞态：页面销毁后回调仍写入会崩溃或串页,H,3,TC-EXC-005 / TC-EXC-006 / TC-EXC-007,3,0,0,,3
+TP-EXC-USER-03,L3,左右栏联动的异步加载竞态：慢响应后到会覆盖新选择,M,1,TC-EXC-008,1,0,0,,2
+TP-EXC-USER-04,L3,分页加载的请求竞态：快速翻页会重复请求同一页,M,1,TC-EXC-009,1,0,0,,2
+TP-EXC-USER-05,L3,锁屏可能触发 onStop → 状态保存/恢复链路,M,1,TC-EXC-010,1,0,0,,4
+TP-EXC-USER-06,L3,键盘遮挡导致按钮不可点=登录流程物理性卡死（BUG-005 实测）,M,1,TC-EXC-011,0,1,0,,2
+TP-EXC-USER-07,L3,快速连按返回会连续 pop 栈，栈管理差会 pop 空崩溃,M,1,TC-EXC-012,1,0,0,,2
+TP-EXC-USER-08,L3,输入法切换会重建 InputConnection，处理差会丢字/崩溃,L,2,TC-EXC-013 / TC-EXC-014,1,0,1,,2
+TP-FLOW-01,L1,基线场景：全链路任何一环断掉都会在此暴露，是所有回归的对照基准,H,3,TC-FLOW-001 / TC-FLOW-002 / TC-FLOW-003,2,0,1,,5
+TP-FLOW-02,L1,入口分支：分类与搜索走不同接口（type/list vs search），分类链路独立断掉不能靠搜索用例兜底,H,2,TC-FLOW-004 / TC-FLOW-005,2,0,0,,3
+TP-FLOW-03,L1,"信息流是首页默认曝光位，流量最大的入口，但常被当成""次要入口""漏测",H,2,TC-FLOW-006 / TC-FLOW-007,2,0,0,,2
+TP-FLOW-04,L1,勾选→结算的数据裁剪是金额错误的最高发区：多带一件就是错单,H,3,TC-FLOW-008 / TC-FLOW-009 / TC-FLOW-010,3,0,0,,3
+TP-FLOW-05,L1,游客态是真实获客路径：读接口未强制鉴权才成立，一旦服务端收紧，游客全挂,H,3,TC-FLOW-011 / TC-FLOW-012 / TC-FLOW-013,3,0,0,,3
+TP-FLOW-06,L1,购物车是本地 Room 库，冷启动恢复失败=本地持久化层有问题,H,2,TC-FLOW-014 / TC-FLOW-015,2,0,0,,2
+TP-FLOW-07,L1,中途退出是高频真实行为；退出后状态回滚必须干净,H,2,TC-FLOW-016 / TC-FLOW-017,2,0,0,,2
+TP-FLOW-08,L1,支付中断续走路径（BUG-002 使成功分支不可测，此路径可测）,M,2,TC-FLOW-018 / TC-FLOW-019,2,0,0,,4
+TP-FLOW-09,L1,token 过期续接考验客户端的鉴权拦截与页面栈恢复，做错=用户操作全丢,H,2,TC-FLOW-020 / TC-FLOW-021,0,0,2,,0
+TP-FLOW-10,L1,进程被杀后的状态恢复是 Compose 导航栈+持久化的综合考点,M,2,TC-FLOW-022 / TC-FLOW-023,2,0,0,,2
+TP-FLOW-11,L1,"首页聚合接口是流量入口，失败兜底做没做决定""看起来死没死""",H,2,TC-FLOW-024 / TC-FLOW-025,0,0,2,,0
+TP-FLOW-12,L1,脏数据 defense：客户端不能假设服务端数据永远干净,M,2,TC-FLOW-026 / TC-FLOW-027,0,0,2,,0
+TP-FLOW-13,L1,本地写入无服务端兜底，失败必须客户端自己兜住,H,2,TC-FLOW-028 / TC-FLOW-045,0,0,2,,0
+TP-FLOW-14,L1,下单写失败的一致性是资损级风险（BUG-016~018 实锤区）,H,2,TC-FLOW-029 / TC-FLOW-030,0,0,2,,0
+TP-FLOW-15,L1,资金红线（BUG-002）：任何用例不得进入真实扣款,H,1,TC-FLOW-031,1,0,0,,2
+TP-FLOW-16,L1,前置缺失拦截；拦截失效会生成无地址脏单,H,2,TC-FLOW-032 / TC-FLOW-046,2,0,0,,3
+TP-FLOW-17,L1,券失效分支：不可用券不应阻断下单主流程,M,1,TC-FLOW-033,0,0,1,,2
+TP-FLOW-18,L1,越权写操作（已定性缺陷 2026-11-20）；本点是 BUG-001 的主反查点,H,1,TC-FLOW-034,0,1,0,,1
+TP-FLOW-19,L1,订单是隐私+资金数据，未登录可达=越权读,H,2,TC-FLOW-035 / TC-FLOW-036,2,0,0,APP-BUG-031,2
+TP-FLOW-20,L1,空态边界：放行会产生 0 元脏单,H,1,TC-FLOW-037,1,0,0,,1
+TP-FLOW-21,L1,勾选数=0 与空车是不同分支（有商品但没勾）,H,1,TC-FLOW-038,1,0,0,,1
+TP-FLOW-22,L1,自由文本入口的容错（与 SEARCH-B01/B02 互补，此处验端到端表现）,H,3,TC-FLOW-039 / TC-FLOW-040 / TC-FLOW-041,3,0,0,,3
+TP-FLOW-23,L1,防爆破端到端验证（BUG-008/010）；限流缺失已实锤,H,3,TC-FLOW-042 / TC-FLOW-043 / TC-FLOW-044,0,3,0,APP-BUG-030,4
+TP-MOD-ADDCART-A01,L2,未登录写操作放行越权；已定性为缺陷（2026-11-20），预期不变,H,2,SM-006 / TC-MOD-063,0,2,0,BUG-001,2
+TP-MOD-ADDCART-A02,L2,把买不到的东西放进车，结算必失败，链路脏数据,M,2,TC-MOD-064 / TC-MOD-065,0,0,2,,0
+TP-MOD-ADDCART-A03,L2,本地 SQLite 写失败（磁盘满/锁）虽低频，一旦发生必须优雅降级,H,2,TC-MOD-066 / TC-MOD-166,0,0,2,,0
+TP-MOD-ADDCART-B01,L2,数量上限缺失会导致结算金额溢出或库存矛盾,M,3,TC-MOD-067 / TC-MOD-068 / TC-MOD-069,1,2,0,APP-BUG-043,7
+TP-MOD-ADDCART-J01,L2,三因素组合 8 格判定表，任何一格错都是权限/状态漏洞,H,6,TC-MOD-070 / TC-MOD-071 / TC-MOD-072 / TC-MOD-073 / TC-MOD-074 / TC-MOD-075,2,2,2,,3
+TP-MOD-ADDCART-J02,L2,角标数据源若不统一（本地缓存 vs 实时查询）会三处三个数,M,3,TC-MOD-076 / TC-MOD-077 / TC-MOD-078,1,0,2,,4
+TP-MOD-ADDCART-N01,L2,加购是转化漏斗第一步；写入失败或角标不同步直接丢单,H,2,SM-008 / TC-MOD-061,2,0,0,,1
+TP-MOD-ADDCART-N02,L2,重复加购的处理规则未在需求说明，须实测并固定口径,M,1,TC-MOD-062,1,0,0,,1
+TP-MOD-CART-A01,L2,空车态是独立 UI 分支，常被漏做,H,1,TC-MOD-085,1,0,0,,1
+TP-MOD-CART-A02,L2,本地存的快照与商品现态可能不一致,M,1,TC-MOD-086,0,0,1,,0
+TP-MOD-CART-B01,L2,减到 0/负会触发金额负数、0 元单等下游崩溃,H,2,TC-MOD-087 / TC-MOD-168,2,0,0,,1
+TP-MOD-CART-B02,L2,上限缺失会打爆库存与金额计算,H,2,TC-MOD-088 / TC-MOD-089,0,2,0,APP-BUG-027,1
+TP-MOD-CART-B03,L2,手输绕过按钮逻辑，是数量校验的真正考场,H,4,TC-MOD-090 / TC-MOD-091 / TC-MOD-092 / TC-MOD-093,0,0,4,,0
+TP-MOD-CART-B04,L2,金额计算必须用分为单位或 BigDecimal，浮点直加必出错,H,3,TC-MOD-094 / TC-MOD-095 / TC-MOD-096,1,0,2,,1
+TP-MOD-CART-J01,L2,结算放行条件（勾选数>0）是判定表考点,H,4,TC-MOD-097 / TC-MOD-098 / TC-MOD-099 / TC-MOD-100,4,0,0,,1
+TP-MOD-CART-J02,L2,本地实现意味着两端数据本应不一致；实测定性，防止误报,L,1,TC-MOD-101,0,0,1,,0
+TP-MOD-CART-N01,L2,购物车是下单前最后确认页，展示错=投诉源,H,1,TC-MOD-079,1,0,0,,1
+TP-MOD-CART-N02,L2,合计是勾选状态的纯前端计算，联动错=金额错,H,3,SM-009 / TC-MOD-080 / TC-MOD-081,3,0,0,,2
+TP-MOD-CART-N03,L2,删除是写操作，删错行或残留幽灵数据=下单错商品,H,2,TC-MOD-082 / TC-MOD-083,2,0,0,,0
+TP-MOD-CART-N04,L2,浮点累加是经典精度陷阱（0.1+0.2≠0.3）,H,2,TC-MOD-084 / TC-MOD-167,1,0,1,,0
+TP-MOD-GOODS-A01,L2,卖不了的东西不该能下单，按钮态是最后一道闸,M,2,TC-MOD-128 / TC-MOD-129,0,0,2,,0
+TP-MOD-GOODS-A02,L2,聚合接口任一子数据缺失都不该让整页崩,H,2,TC-MOD-130 / TC-MOD-131,0,0,2,,0
+TP-MOD-GOODS-B01,L2,价格展示规则（分转元）错了直接引发投诉,M,3,TC-MOD-132 / TC-MOD-133 / TC-MOD-134,1,0,2,,1
+TP-MOD-GOODS-B02,L2,规格未选就加购会产生无 SKU 脏数据,H,2,TC-MOD-135 / TC-MOD-136,2,0,0,,1
+TP-MOD-GOODS-J01,L2,四个入口传参若不一致，同商品展示不同数据=数据源错乱,H,4,TC-MOD-137 / TC-MOD-138 / TC-MOD-139 / TC-MOD-140,4,0,0,,2
+TP-MOD-GOODS-J02,L2,与 ADDCART-J01 互补：立即购买路径的登录态判定,H,4,TC-MOD-141 / TC-MOD-142 / TC-MOD-143 / TC-MOD-144,3,1,0,,2
+TP-MOD-GOODS-N01,L2,详情是转化决策页，字段缺失或显示占位符直接劝退,H,4,SM-005 / TC-MOD-123 / TC-MOD-124 / TC-MOD-125,4,0,0,,3
+TP-MOD-GOODS-N02,L2,图片交互是 Compose 常见性能坑,M,2,TC-MOD-126 / TC-MOD-127,0,2,0,APP-BUG-042,5
+TP-MOD-LOGIN-A01,L2,凭证校验失败是最常见异常；提示含糊会导致用户反复试错甚至弃用,H,3,TC-MOD-007 / TC-MOD-008 / TC-MOD-009,1,2,0,,2
+TP-MOD-LOGIN-A02,L2,响应差异可被脚本批量利用枚举有效手机号，是安全风险,H,2,TC-MOD-010 / TC-MOD-011,0,2,0,,0
+TP-MOD-LOGIN-A03,L2,同一账号双密码意味着历史密码未失效或校验逻辑错误，账号可被旧密码接管,H,2,TC-MOD-012 / TC-MOD-013,1,1,0,,1
+TP-MOD-LOGIN-A04,L2,三方页面不可控，取消/中断是高频真实路径,M,1,TC-MOD-014,0,0,1,APP-BUG-041,2
+TP-MOD-LOGIN-A05,L2,debug 包无短信网关，验证码走系统通知；安全性观察项，量产包必须关闭,M,1,TC-MOD-015,0,0,1,,0
+TP-MOD-LOGIN-A06,L2,密码修改入口失效=账号安全功能不可用，S2 级,H,1,TC-MOD-016,0,1,0,,1
+TP-MOD-LOGIN-B01,L2,输入框是用户错误的第一现场；前端不拦会把脏数据直接打到服务端,H,4,TC-MOD-017 / TC-MOD-018 / TC-MOD-019 / TC-MOD-020,4,0,0,,2
+TP-MOD-LOGIN-B02,L2,密码框的显示与输入行为直接影响用户安全感与可用性,H,4,TC-MOD-021 / TC-MOD-022 / TC-MOD-023 / TC-MOD-024,3,1,0,BUG-025,3
+TP-MOD-LOGIN-B03,L2,验证码是限流与防爆破的关键闸门，长度与频率边界全要验,M,5,TC-MOD-025 / TC-MOD-026 / TC-MOD-027 / TC-MOD-028 / TC-MOD-029,2,1,2,APP-BUG-051,4
+TP-MOD-LOGIN-B04,L2,无限流的登录接口可被爆破；BUG-010 已实测无限流，是已知缺口,H,2,TC-MOD-030 / TC-MOD-163,0,2,0,,2
+TP-MOD-LOGIN-B05,L2,接口文档存在 captcha 端点但 UI 未确认启用；若启用则它与限流联动（B04 的替代防护）,M,2,TC-MOD-031 / TC-MOD-032,2,0,0,,3
+TP-MOD-LOGIN-J01,L2,登录态判定是权限系统的核心；判定表覆盖 2×3=6 分支,H,6,TC-MOD-033 / TC-MOD-034 / TC-MOD-035 / TC-MOD-036 / TC-MOD-037 / TC-MOD-038,5,1,0,,1
+TP-MOD-LOGIN-J02,L2,三条入口的成败提示若串味（如短信失败提示密码错误），说明路由错乱,H,6,TC-MOD-039 / TC-MOD-040 / TC-MOD-041 / TC-MOD-042 / TC-MOD-043 / TC-MOD-044,3,2,1,,3
+TP-MOD-LOGIN-J03,L2,token 生命周期：持久化应活过杀进程，退出必须清干净（残留 token=冒用风险）,H,3,SM-014 / TC-MOD-045 / TC-MOD-046,3,0,0,APP-BUG-049,2
+TP-MOD-LOGIN-N01,L2,短信登录是主入口，token 链路（获取→存储→携带）任何一环断了全站不可用,H,2,TC-MOD-001 / TC-MOD-002,0,1,1,BUG-024,1
+TP-MOD-LOGIN-N02,L2,密码登录是 BUG-007/008/009 的发现地，正例必须立住作对照基准,H,3,SM-007 / TC-MOD-003 / TC-MOD-004,3,0,0,BUG-005,3
+TP-MOD-LOGIN-N03,L2,注册是 token 签发的第二入口，注册后自动登录若失败，用户卡在空态,H,1,TC-MOD-005,0,0,1,,0
+TP-MOD-LOGIN-N04,L2,三方登录依赖外部 SDK，是集成风险点；无三方 token，接口层不可验，只能 UI,M,1,TC-MOD-006,0,1,0,APP-BUG-041,4
+TP-MOD-ORDER-A01,L2,前置缺失拦截是判定表的必测格；拦截失效=生成无地址脏单,H,3,SM-011 / TC-MOD-106 / TC-MOD-169,3,0,0,BUG-021,3
+TP-MOD-ORDER-A02,L2,下单写操作失败后的回滚一致性：脏单/误清都是资损级,H,2,TC-MOD-107 / TC-MOD-108,0,0,2,,0
+TP-MOD-ORDER-A04,L2,契约缺陷已实锤（BUG-016）；验证客户端对 null 的容错,M,1,TC-MOD-109,0,1,0,,0
+TP-MOD-ORDER-B01,L2,金额边界触发服务端计算分支（0 元单是否放行）,M,3,TC-MOD-110 / TC-MOD-111 / TC-MOD-112,1,0,2,,2
+TP-MOD-ORDER-B02,L2,"已实锤缺陷（BUG-018）：两种""不用券""传法行为不一致",M,2,TC-MOD-113 / TC-MOD-114,1,1,0,,0
+TP-MOD-ORDER-B03,L2,异常栈回显暴露技术栈（BUG-017 实锤），是信息泄露,M,1,TC-MOD-115,1,0,0,,0
+TP-MOD-ORDER-J01,L2,2×2×2 判定表覆盖下单放行全部分支,H,4,TC-MOD-116 / TC-MOD-117 / TC-MOD-118 / TC-MOD-119,3,0,1,APP-BUG-029,3
+TP-MOD-ORDER-J02,L2,防重缺失=一次点击多笔扣款级缺陷,H,2,TC-MOD-120 / TC-MOD-170,1,0,1,,2
+TP-MOD-ORDER-J03,L2,"中断是真实高频路径，状态机不一致会出""幽灵单""",M,2,TC-MOD-121 / TC-MOD-122,2,0,0,,4
+TP-MOD-ORDER-N01,L2,下单页数据来自聚合接口，传递链路（车→聚合→页）任何一环错=错单,H,1,TC-MOD-102,1,0,0,,2
+TP-MOD-ORDER-N02,L2,默认地址是下单前置，自动选中失败会让用户误用错误地址,H,2,TC-MOD-103 / TC-MOD-104,2,0,0,,2
+TP-MOD-ORDER-N03,L2,抵扣算法（满减门槛/叠加）在服务端，UI 只能验结果对不对,M,1,TC-MOD-105,1,0,0,,2
+TP-MOD-PAY-A01,L2,资金红线本体（BUG-002 实锤：调真实支付宝接口）,H,1,TC-MOD-149,1,0,0,,1
+TP-MOD-PAY-A02,L2,取消支付的状态回写是状态机考点，回写错=单据卡死,H,3,SM-013 / TC-MOD-150 / TC-MOD-151,3,0,0,,3
+TP-MOD-PAY-A03,L2,中断场景下客户端与服务端状态可能分叉,M,3,TC-MOD-152 / TC-MOD-153 / TC-MOD-154,2,0,1,,3
+TP-MOD-PAY-B01,L2,支付组件对金额边界的容忍度未知（且不可真付，只验到页）,M,3,TC-MOD-155 / TC-MOD-156 / TC-MOD-157,0,0,3,,0
+TP-MOD-PAY-J01,L2,重复支付是资损高危；防重必须在服务端,H,2,TC-MOD-158 / TC-MOD-159,1,0,1,,1
+TP-MOD-PAY-J02,L2,状态机是订单模块骨架；流转错=全模块功能错位,M,3,TC-MOD-160 / TC-MOD-161 / TC-MOD-162,1,0,2,,3
+TP-MOD-PAY-N01,L2,支付页金额错=直接资损或投诉，须与订单严格一致,H,2,TC-MOD-145 / TC-MOD-146,1,1,0,APP-BUG-028,2
+TP-MOD-PAY-N02,L2,跳转过程若重复调 create 会生成双单,H,3,SM-012 / TC-MOD-147 / TC-MOD-148,3,0,0,BUG-002,2
+TP-MOD-SEARCH-A01,L2,"空态是搜索最高频的""异常""，空态做错=体验硬伤",H,2,TC-MOD-049 / TC-MOD-164,2,0,0,,3
+TP-MOD-SEARCH-A02,L2,搜索接口挂掉时不能把用户困在白屏,M,1,TC-MOD-050,0,0,1,,0
+TP-MOD-SEARCH-B01,L2,自由文本框的输入域无上限控制时，超长与非常规字符直打服务端,H,5,TC-MOD-051 / TC-MOD-052 / TC-MOD-053 / TC-MOD-054 / TC-MOD-055,4,1,0,APP-BUG-026,3
+TP-MOD-SEARCH-B02,L2,注入是安全红线；MyBatis 拼接是否参数化只有打了才知道,H,2,TC-MOD-056 / TC-MOD-165,2,0,0,,1
+TP-MOD-SEARCH-J01,L2,历史是本地存储功能，错乱不致命但显质量,L,3,TC-MOD-057 / TC-MOD-058 / TC-MOD-059,3,0,0,,4
+TP-MOD-SEARCH-J02,L2,列表项与详情页的数据传递靠 goodsId，传错 ID=展示张冠李戴,H,1,TC-MOD-060,1,0,0,,1
+TP-MOD-SEARCH-N01,L2,搜索是商品三大入口之一，精确命中失败=基础查询断了,H,2,SM-003 / TC-MOD-047,2,0,0,,2
+TP-MOD-SEARCH-N02,L2,用户真实输入多是碎片词，模糊匹配质量决定可用性,M,1,TC-MOD-048,1,0,0,,1
+TP-NFR-COMP-01,L5,Compose 自适应布局在低端分辨率最易露馅（截断/重叠）,M,3,TC-NFR-001 / TC-NFR-002 / TC-NFR-003,1,0,2,,0
+TP-NFR-COMP-02,L5,低端机内存/CPU 弱，Compose 重渲染问题只在低端暴露,M,3,TC-NFR-004 / TC-NFR-005 / TC-NFR-006,1,0,2,,0
+TP-NFR-COMP-03,L5,唯一要求**双跑**的对比点：x86 与 ARM 行为差异定性,M,1,TC-NFR-007,0,0,1,,0
+TP-NFR-COMP-04,L5,显示与数据源不一致=最直观的质量问题，用户一比对就穿帮,H,3,TC-NFR-008 / TC-NFR-009 / TC-NFR-010,3,0,0,,2
+TP-NFR-COMP-05,L5,"无原型文档时以""自洽性""标准走查：同类页面样式应统一",M,3,TC-NFR-011 / TC-NFR-012 / TC-NFR-013,0,0,3,,0
+TP-NFR-COMP-06,L5,Compose 主题适配常漏深色；字体放大 1.3 倍测试可读性,M,2,TC-NFR-014 / TC-NFR-015,2,0,0,,2
+TP-NFR-COMP-07,L5,仅一台真机，跨版本覆盖有限；模拟器 A15 可做一份对照,L,1,TC-NFR-016,1,0,0,,0
+TP-NFR-COMP-08,L5,网络切换的断连重连是最真实的用户路径,M,3,TC-NFR-017 / TC-NFR-018 / TC-NFR-019,1,0,2,,0
+TP-NFR-COMP-09,L5,共存干扰低频，定性一次即可,L,1,TC-NFR-020,1,0,0,,0
+TP-NFR-COMP-10,L5,边缘设备态的优雅降级,L,3,TC-NFR-021 / TC-NFR-022 / TC-NFR-023,1,0,2,,0
+TP-NFR-INST-01,L5,首装是所有用户的必经第一步（已实测通过）,H,1,TC-NFR-064,1,0,0,,1
+TP-NFR-INST-02,L5,覆盖装是发版常规路径，数据丢失=灾难,M,1,TC-NFR-065,1,0,0,,1
+TP-NFR-INST-03,L5,残留数据=隐私风险+重装脏数据,M,1,TC-NFR-066,1,0,0,,1
+TP-NFR-INST-04,L5,升级路径的唯一验证手段，缺旧包只能挂起,M,1,TC-NFR-067,0,0,1,,0
+TP-NFR-INST-05,L5,降级是灰度回滚场景，DB schema 向后兼容问题,L,1,TC-NFR-068,0,0,1,,0
+TP-NFR-INST-06,L5,中断安装是低端机真实场景,L,1,TC-NFR-069,0,0,1,,0
+TP-NFR-PERF-01,L5,首次打开体验的硬指标；超 3s 流失率陡增,H,1,TC-NFR-024,1,0,0,,1
+TP-NFR-PERF-02,L5,"热启动慢=用户感觉""App 死了""",M,1,TC-NFR-025,1,0,0,,1
+TP-NFR-PERF-03,L5,持续高 CPU=发热掉电，用户直接卸载,M,3,TC-NFR-026 / TC-NFR-027 / TC-NFR-028,3,0,0,,3
+TP-NFR-PERF-04,L5,内存泄漏=用越久越卡最后被杀,M,1,TC-NFR-029,1,0,0,,1
+TP-NFR-PERF-05,L5,耗电是留存杀手；但精准采集需长周期,L,1,TC-NFR-030,0,0,1,,0
+TP-NFR-PERF-06,L5,"覆盖""从应用市场装""与""清理后""两类真实路径",M,3,TC-NFR-031 / TC-NFR-032 / TC-NFR-033,3,0,0,,2
+TP-NFR-PERF-07,L5,"掉帧是""卡""的量化证据",M,2,TC-NFR-034 / TC-NFR-035,2,0,0,,2
+TP-NFR-PERF-08,L5,后台偷跑流量=差评重灾区,L,2,TC-NFR-036 / TC-NFR-037,0,0,2,,0
+TP-NFR-PERF-09,L5,随机事件流是找偶发崩溃性价比最高的手段,H,1,TC-NFR-038,0,1,0,APP-BUG-039,1
+TP-NFR-PERF-10,L5,长尾稳定性：用户一整天挂后台再回来看,M,2,TC-NFR-039 / TC-NFR-040,1,1,0,APP-BUG-040,2
+TP-NFR-PUSH-01,L5,前台横幅是推送到达的第一验证,M,1,TC-NFR-070,0,0,1,,0
+TP-NFR-PUSH-02,L5,后台通知是推送主战场,M,1,TC-NFR-071,0,0,1,,0
+TP-NFR-PUSH-03,L5,杀进程收不到推送是国产 ROM 常态，须定性,M,1,TC-NFR-072,0,0,1,,0
+TP-NFR-PUSH-04,L5,跳转路由错误=推送白发,M,1,TC-NFR-073,0,0,1,,0
+TP-NFR-PUSH-05,L5,权限拒绝的降级体验,L,1,TC-NFR-074,0,0,1,,0
+TP-NFR-SEC-01,L5,debug 包日志常裸奔；logcat 是攻击者第一手材料,M,1,TC-NFR-041,1,0,0,,1
+TP-NFR-SEC-02,L5,权限滥用=商店审核风险+用户信任,M,1,TC-NFR-042,1,0,0,,1
+TP-NFR-SEC-03,L5,无限流=可爆破，账户安全底线,H,2,TC-NFR-043 / TC-NFR-081,0,2,0,,0
+TP-NFR-SEC-04,L5,响应差异可批量枚举有效手机号,H,2,TC-NFR-044 / TC-NFR-082,1,1,0,,0
+TP-NFR-SEC-05,L5,异常栈暴露框架/版本，给攻击者画地图,M,1,TC-NFR-045,1,0,0,,0
+TP-NFR-SEC-06,L5,debug 通道明文=验证码可被旁路读取,M,1,TC-NFR-046,0,0,1,,0
+TP-NFR-SEC-07,L5,无障碍是上架合规加分项,L,1,TC-NFR-047,0,0,1,,0
+TP-NFR-SEC-08,L5,明文密码存未加密 MMKV，root/备份/恶意 App 可读取，且登录页自动回填扩大暴露面,M,2,TC-NFR-048 / TC-NFR-049,0,2,0,BUG-020,2
+TP-NFR-TRACK-02,L5,埋点是运营与数据分析的眼睛；关键漏报=决策失明,H,4,TC-NFR-050 / TC-NFR-051 / TC-NFR-052 / TC-NFR-053,0,0,4,,1
+TP-NFR-TRACK-03,L5,事件报了但字段错=数据不可用，比不报更糟,H,4,TC-NFR-054 / TC-NFR-055 / TC-NFR-056 / TC-NFR-057,0,0,4,,1
+TP-NFR-TRACK-04,L5,重复上报=数据虚高，运营误判,M,1,TC-NFR-058,0,0,1,,0
+TP-NFR-TRACK-05,L5,曝光是漏斗起点，漏报=转化率虚高,M,2,TC-NFR-059 / TC-NFR-060,0,0,2,,0
+TP-NFR-TRACK-06,L5,失败也报成功=转化数据全假,M,2,TC-NFR-061 / TC-NFR-062,0,0,2,,0
+TP-NFR-TRACK-07,L5,断网丢事件=数据缺口，补报策略决定缺口大小,L,1,TC-NFR-063,0,0,1,,0
+TP-NFR-USE-01,L5,无反馈的操作=用户不知道点没点上,M,3,TC-NFR-075 / TC-NFR-076 / TC-NFR-077,1,2,0,APP-BUG-038,4
+TP-NFR-USE-02,L5,"""错误码 500""式提示=把问题抛给用户",M,1,TC-NFR-078,0,1,0,APP-BUG-037,1
+TP-NFR-USE-03,L5,"同义不同词（""删除""vs""移除""）显混乱",L,1,TC-NFR-079,1,0,0,,0
+TP-NFR-USE-04,L5,多一步跳转=转化漏斗漏一层,L,1,TC-NFR-080,1,0,0,,0
+TP-SUB-ADDR-A01,L4,H,缺 isDefault 必填字段仍创建成功（BUG-011）,1,TC-SUB-036,0,1,0,,0
+TP-SUB-ADDR-B01,L4,H,手机号位数（10/11/12）、字母手机号（BUG-012）、详址超长,5,TC-SUB-037 / TC-SUB-038 / TC-SUB-039 / TC-SUB-040 / TC-SUB-041,1,4,0,APP-BUG-033 / APP-BUG-050,5
+TP-SUB-ADDR-B02,L4,M,分页 pageSize 参数生效,1,TC-SUB-042,0,1,0,,0
+TP-SUB-ADDR-D01,L4,L,多地址列表排序（默认置顶）、空态展示,2,TC-SUB-043 / TC-SUB-044,1,0,1,,1
+TP-SUB-ADDR-N01,L4,H,新增地址全字段正确提交 → 列表新增,3,SM-010 / TC-SUB-032 / TC-SUB-104,2,0,1,APP-BUG-032 / APP-BUG-034 / BUG-021 / BUG-022,2
+TP-SUB-ADDR-N02,L4,M,编辑/删除/设默认 → 列表与下单页联动,3,TC-SUB-033 / TC-SUB-034 / TC-SUB-035,2,0,1,,5
+TP-SUB-CM-A01,L4,M,必填缺失（未选类型/无描述）提交 → 拦截,2,TC-SUB-082 / TC-SUB-083,0,0,2,,0
+TP-SUB-CM-B01,L4,L,描述长度边界与特殊字符,1,TC-SUB-084,0,0,1,,0
+TP-SUB-CM-N01,L4,M,提交投诉举报成功（选类型+描述）,2,TC-SUB-079 / TC-SUB-080,0,0,2,,0
+TP-SUB-CM-N02,L4,L,投诉详情查看：类型/描述/时间完整,1,TC-SUB-081,0,0,1,,0
+TP-SUB-COUPON-A01,L4,M,重复领取同一张券 → 拦截「已领取过」,1,TC-SUB-024,1,0,0,,1
+TP-SUB-COUPON-A02,L4,L,过期券下单时不可选,1,TC-SUB-025,0,0,1,,0
+TP-SUB-COUPON-B01,L4,L,券数量/金额边界（满减临界金额）,2,TC-SUB-026 / TC-SUB-027,0,0,2,,0
+TP-SUB-COUPON-D01,L4,L,券状态标签（可用/已用/过期）视觉区分清晰,3,TC-SUB-028 / TC-SUB-029 / TC-SUB-030,2,0,1,,2
+TP-SUB-COUPON-N01,L4,M,券列表可用/已用/过期分区，领取记录正确,3,TC-SUB-021 / TC-SUB-022 / TC-SUB-023,2,0,1,APP-BUG-044,3
+TP-SUB-COUPON-N02,L4,L,会员权益展示，立即开通只观察不真实付费,1,TC-SUB-031,0,1,0,APP-BUG-045,1
+TP-SUB-CS-A01,L4,M,会话创建失败（网络/服务端）→ 提示可重试，不静默失败,1,TC-SUB-065,1,0,0,,1
+TP-SUB-CS-B01,L4,L,消息内容边界：空消息 / 超长文本 / 特殊字符,3,TC-SUB-066 / TC-SUB-067 / TC-SUB-068,3,0,0,,5
+TP-SUB-CS-D01,L4,L,会话界面消息气泡左右分侧、时间戳显示正确,1,TC-SUB-069,1,0,0,,1
+TP-SUB-CS-N01,L4,H,创建客服会话 → 会话建立可收发消息,2,TC-SUB-060 / TC-SUB-061,2,0,0,,2
+TP-SUB-CS-N02,L4,M,历史消息分页加载：按时间排序、翻页完整,1,TC-SUB-062,1,0,0,,1
+TP-SUB-CS-N03,L4,M,未读消息数：角标显示、进会话后已读标记,2,TC-SUB-063 / TC-SUB-064,0,0,2,,0
+TP-SUB-FB-A01,L4,M,空内容 / 全空格提交 → 拦截提示,2,TC-SUB-073 / TC-SUB-074,2,0,0,,4
+TP-SUB-FB-A02,L4,M,提交失败（断网）→ 提示失败、内容保留可重发,1,TC-SUB-075,0,0,1,,1
+TP-SUB-FB-B01,L4,L,内容长度边界：1 字 / 500 字上限 / 超限,3,TC-SUB-076 / TC-SUB-077 / TC-SUB-078,3,0,0,,4
+TP-SUB-FB-N01,L4,M,提交意见反馈成功 → 列表可见,2,TC-SUB-070 / TC-SUB-071,2,0,0,,1
+TP-SUB-FB-N02,L4,L,反馈详情查看：内容/时间/状态完整,1,TC-SUB-072,0,0,1,,1
+TP-SUB-ME-A01,L4,H,修改密码条目点击无响应 → 应进入修改流程,1,TC-SUB-049,0,1,0,,1
+TP-SUB-ME-A02,L4,M,通知权限拒绝后核心功能不受影响,1,TC-SUB-050,0,0,1,,0
+TP-SUB-ME-B01,L4,L,意见反馈超长文本、特殊字符输入,2,TC-SUB-051 / TC-SUB-052,2,0,0,,4
+TP-SUB-ME-D01,L4,M,关于我们版本号与包版本 v1.1.2 一致；各页布局不错乱,1,TC-SUB-053,1,0,0,,1
+TP-SUB-ME-D02,L4,M,个人中心未登录/已登录两态展示正确,2,TC-SUB-054 / TC-SUB-055,2,0,0,APP-BUG-046,4
+TP-SUB-ME-D03,L4,L,贡献者页/字典数据（类目名等）展示正确无乱码,2,TC-SUB-056 / TC-SUB-057,2,0,0,,2
+TP-SUB-ME-N01,L4,M,设置开关生效；反馈/客服/投诉入口可达（内容验证进专属模块）,3,TC-SUB-045 / TC-SUB-046 / TC-SUB-047,3,0,0,,5
+TP-SUB-ME-N02,L4,H,退出登录 → 恢复未登录态，个人数据不可见,1,TC-SUB-048,1,0,0,APP-BUG-049,1
+TP-SUB-NAV-A01,L4,H,首页/分类数据加载失败 → 空态或重试入口，不白屏,1,TC-SUB-101,1,0,0,,1
+TP-SUB-NAV-D01,L4,M,下拉刷新无重复、上滑分页到底有提示；10 类目全覆盖遍历无空页,2,TC-SUB-102 / TC-SUB-103,2,0,0,,4
+TP-SUB-NAV-N01,L4,H,主页首屏完整：Logo / 搜索框 / 券 Banner / 10 类目宫格 / 限时精选 / 商品流,4,SM-001 / SM-002 / TC-SUB-097 / TC-SUB-098,4,0,0,,2
+TP-SUB-NAV-N02,L4,H,分类页左侧类目切换 → 右侧子类联动更新，点击子类进对应列表,3,SM-004 / TC-SUB-099 / TC-SUB-100,3,0,0,,3
+TP-SUB-ORDER-A01,L4,M,重复取消订单 / 已取消确认收货 → 拦截（实测 500 拦截）,2,TC-SUB-008 / TC-SUB-009,1,0,1,,1
+TP-SUB-ORDER-A02,L4,M,非数字 orderId → 不回显 Java 异常栈,1,TC-SUB-010,1,0,0,,0
+TP-SUB-ORDER-B01,L4,L,大量订单分页加载、滚动流畅,1,TC-SUB-011,1,0,0,,1
+TP-SUB-ORDER-D01,L4,M,各 Tab 无订单时空态页展示正确,4,TC-SUB-012 / TC-SUB-013 / TC-SUB-014 / TC-SUB-015,4,0,0,,4
+TP-SUB-ORDER-N01,L4,H,四状态 Tab（待付款/待发货/待收货/待评价）数据归位正确,4,TC-SUB-001 / TC-SUB-002 / TC-SUB-003 / TC-SUB-004,1,0,3,,4
+TP-SUB-ORDER-N02,L4,H,订单详情商品/金额/状态/单号完整,1,TC-SUB-005,1,0,0,,1
+TP-SUB-ORDER-N03,L4,M,确认收货 → 待收货转待评价；评价提交后状态更新,2,TC-SUB-006 / TC-SUB-007,2,0,0,,1
+TP-SUB-ORDER-N04,L4,M,物流信息查看：单号/公司/轨迹列表展示,1,TC-SUB-058,1,0,0,,1
+TP-SUB-ORDER-N05,L4,M,用户订单统计数与各 Tab 实际数一致,1,TC-SUB-059,1,0,0,,1
+TP-SUB-REFUND-A01,L4,L,无可售后订单申请 → 空态或拦截提示,1,TC-SUB-018,1,0,0,,1
+TP-SUB-REFUND-D01,L4,L,售后列表空态、状态标签显示正确,2,TC-SUB-019 / TC-SUB-020,2,0,0,,1
+TP-SUB-REFUND-N01,L4,M,入口可达，申请售后表单校验与提交成功,2,TC-SUB-016 / TC-SUB-017,2,0,0,,1
+TP-SUB-REV-A01,L4,M,重复评价同一订单 → 拦截（一单一评）,1,TC-SUB-093,1,0,0,,1
+TP-SUB-REV-A02,L4,M,非已完成订单（待付款）评价 → 拦截,1,TC-SUB-094,1,0,0,,1
+TP-SUB-REV-B01,L4,L,星级边界（0/1/5/6）、内容长度边界,2,TC-SUB-095 / TC-SUB-096,0,0,2,,0
+TP-SUB-REV-N01,L4,H,已完成订单提交评价：星级+内容 → 详情页可见,1,TC-SUB-091,0,0,1,,0
+TP-SUB-REV-N02,L4,M,商品详情页评价列表分页展示与分值统计,1,TC-SUB-092,1,0,0,,2
+TP-SUB-UP-A01,L4,M,上传失败（断网/服务端异常）→ 提示失败可重试,1,TC-SUB-086,0,0,1,,1
+TP-SUB-UP-B01,L4,L,格式与大小边界：jpg/png/gif、超大图、非图片文件,3,TC-SUB-087 / TC-SUB-088 / TC-SUB-089,0,0,3,,0
+TP-SUB-UP-D01,L4,L,上传中进度与成功后预览显示,1,TC-SUB-090,0,0,1,,0
+TP-SUB-UP-N01,L4,M,图片上传成功 → 返回 URL 可访问,1,TC-SUB-085,0,0,1,,0
