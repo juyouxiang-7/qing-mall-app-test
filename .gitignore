@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+allure-results/
+allure-report/
+reports/*
+# 只放行单文件 HTML 报告（离线可看），其余报告产物不入库
+!reports/
+!reports/*.html
+!reports/*.md
+
+# 被测产物与证据
+*.apk
+*.keystore
+*.jks
+evidence/**/*.png
+evidence/**/*.jpg
+
+# 本地配置与凭据
+.env
+config/local.yaml
+*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.obsidian/

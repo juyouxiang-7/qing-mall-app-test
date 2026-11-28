@@ -1,0 +1,8 @@
+本仓库采用双协议：
+
+- 文档（README.md、docs/、cases/README.md、defects/README.md）：CC BY-NC 4.0
+  https://creativecommons.org/licenses/by-nc/4.0/
+- 代码（automation/ 下全部 .py 与配置文件）：MIT，见 automation/LICENSE
+
+被测 App 为 MIT 协议开源项目（CoolMallKotlin），本仓库不对其源码做再分发。
+仓库内不含真实账号、订单数据与生产环境地址；证据原始帧未公开。
