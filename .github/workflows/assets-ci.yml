@@ -1,0 +1,54 @@
+name: assets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: automation/requirements.txt
+
+      - name: 安装依赖
+        run: pip install -r automation/requirements.txt
+
+      - name: 资产一致性自检
+        working-directory: automation
+        run: pytest -m offline -q --junitxml=junit.xml
+
+      - name: 归档测试结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-report
+          path: automation/junit.xml
+          if-no-files-found: ignore
+
+  # 接口用例需要可访问的被测服务与账号，CI 上默认不跑。
+  # 需要时在仓库 Secrets 配置 API_BASE_URL / API_TOKEN / API_USER_ID，
+  # 并在此 job 里以 -m api 执行，未配置则整组跳过。
+  api:
+    if: ${{ vars.RUN_API_TESTS == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r automation/requirements.txt
+      - name: 接口用例
+        working-directory: automation
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+          API_USER_ID: ${{ secrets.API_USER_ID }}
+        run: pytest -m api -q
