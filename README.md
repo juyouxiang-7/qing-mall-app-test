@@ -1,5 +1,7 @@
 # 青商城 App 全流程测试项目
 
+[![assets-ci](https://github.com/juyouxiang-7/qing-mall-app-test/actions/workflows/assets-ci.yml/badge.svg)](https://github.com/juyouxiang-7/qing-mall-app-test/actions/workflows/assets-ci.yml)
+
 以开源 Android 电商 App（CoolMallKotlin，包名 `com.joker.coolmall.debug`，v1.1.2）为被测对象的完整测试实践：从环境构建、测试计划、测试点、用例设计，到真机与接口双通道执行、缺陷定性、自建修复与回归，最后收口成报告与复盘。
 
 本仓库是**测试过程资产的方法展示**，不是被测系统的源码仓库。
