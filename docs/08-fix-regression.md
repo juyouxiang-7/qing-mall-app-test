@@ -2,7 +2,7 @@
 
 > 编号 QS-FIX-001 · 版本 **v1.2** · 日期 2026-11-17（v1.1 增 APP-BUG-050；v1.2 标注 rc5 自建版已修的 6 项现状） · 编制：测试侧
 > 被测包 com.joker.coolmall.debug **v1.1.2**（开源 CoolMallKotlin）· 设备 RMX2205 / Android 13
-> 数据源：`defects/defect-list.xlsx`（51 条）、《缺陷定性确认》QS-DEF-001 v1.6、《测试报告》QS-REP-001 v1.9
+> 数据源：`defects/defect-list.xlsx`（53 条）、《缺陷定性确认》QS-DEF-001 v1.6、《测试报告》QS-REP-001 v1.9
 > 用途：按批次派工、按验收标准回验；可直接按 §9 映射导入禅道
 
 ---
@@ -214,7 +214,7 @@
 
 ## 附：本清单的证据与关联文档
 
-- 缺陷明细：`defects/defect-list.xlsx`（51 条）
+- 缺陷明细：`defects/defect-list.xlsx`（53 条）
 - 定性依据：`10_缺陷定性确认.md`（QS-DEF-001 v1.6），源码定位见其 §6
 - 用例口径：`cases/test-cases-full.xlsx`（457 条，261 通过 / 58 失败 / 138 阻塞）
 - 报告：`09_R2测试报告.md`（QS-REP-001 v1.6），§5 门禁、§7 阻塞归因

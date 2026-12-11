@@ -2,7 +2,7 @@
 """资产一致性自检：不依赖设备与后端，CI 与本地均可执行。
 
 校验对象是公开版的三份数据表：用例全集、缺陷清单、追溯/阻塞 CSV。
-判定口径与 09 报告一致：457 条用例、51 条缺陷、261 通过 / 58 失败 / 138 阻塞、
+判定口径与 09 报告一致：457 条用例、53 条缺陷、261 通过 / 58 失败 / 138 阻塞、
 232 个测试点全部有对应用例、编号无重复。
 """
 import collections
@@ -73,17 +73,17 @@ def test_defect_total_and_source(case_rows):
     hdr = [c.value for c in ws[2]]
     rows = [dict(zip(hdr, r)) for r in ws.iter_rows(min_row=3, values_only=True) if r[0]]
     wb.close()
-    assert len(rows) == 51, f"缺陷数应为 51，实际 {len(rows)}"
+    assert len(rows) == 53, f"缺陷数应为 53，实际 {len(rows)}"
     ids = [r["缺陷编号"] for r in rows]
     assert len(set(ids)) == len(ids), "缺陷编号存在重复"
     bad = [r["缺陷编号"] for r in rows if r["严重级别"] not in {"S1", "S2", "S3", "S4", "S5"}]
     assert not bad, f"严重级别越界：{bad}"
-    assert collections.Counter(r["严重级别"] for r in rows) == {"S1": 1, "S2": 11, "S3": 16, "S4": 21, "S5": 2}, "级别分布异常"
-    assert collections.Counter(r["优先级"] for r in rows) == {"H": 12, "M": 20, "L": 19}, "优先级分布异常"
+    assert collections.Counter(r["严重级别"] for r in rows) == {"S1": 1, "S2": 11, "S3": 17, "S4": 22, "S5": 2}, "级别分布异常"
+    assert collections.Counter(r["优先级"] for r in rows) == {"H": 12, "M": 21, "L": 20}, "优先级分布异常"
     status = collections.Counter(r["状态"] for r in rows)
-    assert status.get("新建", 0) + status.get("已确认", 0) + status.get("观察项", 0) <= 51
+    assert status.get("新建", 0) + status.get("已确认", 0) + status.get("观察项", 0) <= 53
     channel = collections.Counter(r["发现方式"] for r in rows)
-    assert channel == {"UI 执行": 32, "接口脚本": 10, "源码研读": 6, "扩展用例": 2, "需求比对": 1}, \
+    assert channel == {"UI 执行": 34, "接口脚本": 10, "源码研读": 6, "扩展用例": 2, "需求比对": 1}, \
         f"发现方式分布异常：{dict(channel)}"
 
 

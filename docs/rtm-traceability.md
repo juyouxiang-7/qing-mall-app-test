@@ -1,7 +1,7 @@
 # 需求—测试点—用例—缺陷—证据 追溯矩阵
 
 > 编号 QS-RTM-001 · v1.0 · 2026-11-29
-> 数据源：`docs/03-test-points/`（232 个测试点）、`cases/test-cases-full.xlsx`（457 条用例）、`defects/defect-list.xlsx`（51 条缺陷）
+> 数据源：`docs/03-test-points/`（232 个测试点）、`cases/test-cases-full.xlsx`（457 条用例）、`defects/defect-list.xlsx`（53 条缺陷）
 > 生成方式：脚本按编号抽取并聚合，人工不填数；明细见 `cases/rtm.csv`
 
 ## 1. 追溯口径
